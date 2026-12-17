@@ -2,6 +2,10 @@
 
 Public homepage for [masis.au](https://masis.au). It is a static site on Cloudflare Workers Static Assets, in its own repository. The application stays at `https://lifepilot.mrbakes.au` until a later migration.
 
+## Application migration checkpoint
+
+[MASIS-284](https://masis-app.atlassian.net/browse/MASIS-284) targets `https://app.masis.au` on Edith via a dedicated Cloudflare Tunnel. Cutover is deferred; keep current marketing links until production acceptance and separate website release approval. The marketing Worker must not claim the app or temporary OpenGym hostnames. At acceptance update site.config.json and matching hrefs together, run npm run check, then deploy only with approval. The www DNS record was observed during preparation; verify redirect behaviour before treating the historical setup steps below as outstanding. [Operator checkpoint](https://masis-app.atlassian.net/wiki/spaces/MASIS/pages/12648449).
+
 ## Masis repository family
 
 **You are here:** [lifepilot-website](https://github.com/ryanandrewbaker/lifepilot-website) — public marketing website.
