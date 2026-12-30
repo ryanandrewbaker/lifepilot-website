@@ -1,17 +1,15 @@
-const toggle = document.querySelector(".menu-toggle");
-const menu = document.getElementById("mobile-menu");
+// The small-screen menu is a native <details>. Close it after a link, Escape or a tap elsewhere.
+const menu = document.querySelector(".nav-menu");
 
-if (toggle && menu) {
-  toggle.addEventListener("click", () => {
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!isOpen));
-    menu.hidden = isOpen;
+if (menu) {
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".nav-menu a") || !menu.contains(event.target)) menu.open = false;
   });
 
-  menu.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      toggle.setAttribute("aria-expanded", "false");
-      menu.hidden = true;
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
     }
   });
 }
