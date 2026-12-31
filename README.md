@@ -50,17 +50,17 @@ npm run deploy:dry-run
 npm run deploy
 ```
 
-`app.masis.au` is intentionally not configured.
+This Worker does not serve `app.masis.au`. The application uses that address and is set up separately.
 
 ## Dashboard steps still required
 
 Wrangler attached `masis.au` and Cloudflare issued its certificate. The logged-in token can deploy Workers, but it cannot edit zone DNS, Redirect Rules, or SSL/TLS settings. These two dashboard actions are still required. Do not change any record on `mrbakes.au`.
 
-**HTTPS-only.** In the `masis.au` zone, open **SSL/TLS** → **Edge Certificates** and turn on **Always Use HTTPS**. Leave HSTS `includeSubDomains` and preload off while `app.masis.au` is unconfigured.
+**HTTPS-only.** In the `masis.au` zone, open **SSL/TLS** → **Edge Certificates** and turn on **Always Use HTTPS**. Leave HSTS `includeSubDomains` and preload off unless every `masis.au` address has been checked first, including `app.masis.au`.
 
 ## www.masis.au
 
-`www.masis.au` does not resolve yet. This login cannot create Redirect Rules or DNS records, so add the redirect in the dashboard:
+Of the two dashboard actions above, this one is done: `www.masis.au` redirects to `https://masis.au`. The Wrangler login cannot create Redirect Rules or DNS records, so if the redirect ever needs to be recreated, use the dashboard:
 
 1. In the `masis.au` zone, open **DNS** → **Records** → **Add record**.
 2. Type **A**, name **www**, IPv4 address **192.0.2.0**, proxy status **Proxied**. Save. `192.0.2.0` is a placeholder; proxied traffic never reaches it.
