@@ -21,7 +21,7 @@ Stop before any edit, Jira status change or release action, and tell Ryan what i
 4. The issue is not in an active sprint, or a Story has no Epic.
 5. Policies, these rules or two copies of these rules disagree. Follow the stricter one until Ryan decides.
 
-Reading code, explaining, and proposing text need no issue key. Never invent an approval, a test result or a tool response.
+Reading code, explaining, and proposing text need no issue key. Never invent an approval, test result or tool response.
 
 ## Roles
 
@@ -55,6 +55,7 @@ Each of these needs its own approval from Ryan, recorded in a comment on the iss
 - each PR merge
 - each deployment, production promotion, feature activation, rollback, other production change or TestFlight upload
 - each exceptional direct change
+- each change to an active policy page, naming the exact wording
 - closure
 
 One decision may cover several actions only if it names each one.
@@ -96,7 +97,7 @@ A direct application change in UAT or production, or a hotfix that skips UAT, is
 
 ## Where work runs
 
-Start chats in `~/Developer/lifepilot`. For work only on the iPhone or Watch app, start in `~/Developer/lifepilot-apple`. Do not start in `~/Developer/temp`. Make changes in an issue worktree, not in the folder where the chat started. Before working in another repository, read the notes in its `AGENTS.md`.
+Start chats in `~/Developer/lifepilot`. For work in only one other repository, start in its folder, such as `~/Developer/lifepilot-apple`. Do not start in `~/Developer/temp`. Make changes in an issue worktree, not in the folder where the chat started. Before working in another repository, read the notes in its `AGENTS.md`.
 
 Run agents locally on Friday. Agents started by a local session may also run there. Do not use vendor-hosted, cloud or remote agents to build, test, review or release MASIS. GitHub Actions may run CI and approved deployments. If work cannot run in either place, stop and say why. Do not add paid services.
 
@@ -149,4 +150,4 @@ General search agents may not have these rules. Do not use them for reviews or g
 - The shared rules above are a copy. Edit them in `lifepilot`.
 - This is the public website. Run `npm run check` before review and look at the pages at phone and desktop widths. There is no hosted CI, so the recorded results for the exact commit are the required checks.
 - The site runs on Cloudflare, not Edith, and has no UAT copy. Merging does not deploy it.
-- `npm run deploy` publishes the local `public/` folder to the live site. After Ryan approves the exact `main` commit, run it from a clean checkout of that commit. Then check the live site at phone and desktop widths, and record the result. See Deploy and Rollback in [README.md](README.md). Rollback also changes the live site and needs approval.
+- `npm run deploy` publishes the local `public/` folder to the live site. After Ryan approves the exact `main` commit, use a clean checkout of that commit: run `npm ci`, then `npm run deploy:dry-run`, then `npm run deploy`. Then check the live site at phone and desktop widths, and record the result. See Deploy and Rollback in [README.md](README.md). Rollback also changes the live site and needs approval.
