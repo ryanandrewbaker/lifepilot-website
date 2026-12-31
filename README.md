@@ -1,6 +1,6 @@
 # Masis marketing
 
-Public homepage for [masis.au](https://masis.au). It is a static site on Cloudflare Workers Static Assets, in its own repository. The application stays at `https://lifepilot.mrbakes.au` until a later migration.
+Public homepage for [masis.au](https://masis.au). It is a static site on Cloudflare Workers Static Assets, in its own repository. The application is at `https://app.masis.au`. The old address, `https://lifepilot.mrbakes.au`, still works and redirects there.
 
 ## Masis repository family
 
@@ -71,11 +71,11 @@ Wrangler attached `masis.au` and Cloudflare issued its certificate. The logged-i
 7. Expression: `concat("https://masis.au", http.request.uri.path)`.
 8. Deploy the rule.
 
-Do not enable HSTS `includeSubDomains` or preload while `app.masis.au` is still unconfigured.
+Do not enable HSTS `includeSubDomains` or preload without checking every `masis.au` address first, including `app.masis.au`.
 
 ## Change the application link
 
-`site.config.json` is the source of truth for the in-app destination. Today that is `https://lifepilot.mrbakes.au/today`, used by the closing **Open Masis** button. Update `appUrl` and that `href` together. `npm run check` fails if they diverge. Do not switch them to `app.masis.au` until that migration is requested.
+`site.config.json` is the source of truth for the in-app destination. Today that is `https://lifepilot.mrbakes.au/today`, used by the closing **Open Masis** button. Update `appUrl` and that `href` together. `npm run check` fails if they diverge. That address redirects to `https://app.masis.au`. Do not change the button until Ryan asks for it.
 
 ## Rollback
 
