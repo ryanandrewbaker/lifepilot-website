@@ -1,6 +1,6 @@
 # Masis marketing
 
-Public homepage for [masis.au](https://masis.au). It is a static site on Cloudflare Workers Static Assets, in its own repository. The application stays at `https://lifepilot.mrbakes.au` until a later migration.
+Public homepage for [masis.au](https://masis.au). It is a static site on Cloudflare Workers Static Assets, in its own repository. The application is at `https://app.masis.au`. The old address, `https://lifepilot.mrbakes.au`, still works and redirects there.
 
 ## Masis repository family
 
@@ -50,17 +50,17 @@ npm run deploy:dry-run
 npm run deploy
 ```
 
-`app.masis.au` is intentionally not configured.
+This Worker does not serve `app.masis.au`. The application uses that address and is set up separately.
 
 ## Dashboard steps still required
 
 Wrangler attached `masis.au` and Cloudflare issued its certificate. The logged-in token can deploy Workers, but it cannot edit zone DNS, Redirect Rules, or SSL/TLS settings. These two dashboard actions are still required. Do not change any record on `mrbakes.au`.
 
-**HTTPS-only.** In the `masis.au` zone, open **SSL/TLS** → **Edge Certificates** and turn on **Always Use HTTPS**. Leave HSTS `includeSubDomains` and preload off while `app.masis.au` is unconfigured.
+**HTTPS-only.** In the `masis.au` zone, open **SSL/TLS** → **Edge Certificates** and turn on **Always Use HTTPS**. Leave HSTS `includeSubDomains` and preload off unless every `masis.au` address has been checked first, including `app.masis.au`.
 
 ## www.masis.au
 
-`www.masis.au` does not resolve yet. This login cannot create Redirect Rules or DNS records, so add the redirect in the dashboard:
+Of the two dashboard actions above, this one is done: `www.masis.au` redirects to `https://masis.au`. The Wrangler login cannot create Redirect Rules or DNS records, so if the redirect ever needs to be recreated, use the dashboard:
 
 1. In the `masis.au` zone, open **DNS** → **Records** → **Add record**.
 2. Type **A**, name **www**, IPv4 address **192.0.2.0**, proxy status **Proxied**. Save. `192.0.2.0` is a placeholder; proxied traffic never reaches it.
@@ -71,11 +71,11 @@ Wrangler attached `masis.au` and Cloudflare issued its certificate. The logged-i
 7. Expression: `concat("https://masis.au", http.request.uri.path)`.
 8. Deploy the rule.
 
-Do not enable HSTS `includeSubDomains` or preload while `app.masis.au` is still unconfigured.
+Do not enable HSTS `includeSubDomains` or preload without checking every `masis.au` address first, including `app.masis.au`.
 
 ## Change the application link
 
-`site.config.json` is the source of truth for the in-app destination. Today that is `https://lifepilot.mrbakes.au/today`, used by the closing **Open Masis** button. Update `appUrl` and that `href` together. `npm run check` fails if they diverge. Do not switch them to `app.masis.au` until that migration is requested.
+`site.config.json` is the source of truth for the in-app destination. Today that is `https://lifepilot.mrbakes.au/today`, used by the closing **Open Masis** button. Update `appUrl` and that `href` together. `npm run check` fails if they diverge. That address redirects to `https://app.masis.au`. Do not change the button until Ryan asks for it.
 
 ## Rollback
 
