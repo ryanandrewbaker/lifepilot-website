@@ -10,7 +10,7 @@ The Masis product spans four repositories:
 
 - [lifepilot](https://github.com/ryanandrewbaker/lifepilot) — backend, web application, PostgreSQL, shared contracts and canonical documentation.
 - [lifepilot-apple](https://github.com/ryanandrewbaker/lifepilot-apple) — native iOS, watchOS and HealthKit.
-- [openGym](https://github.com/ryanandrewbaker/openGym) (`lifepilot-integration` branch) — strength workout execution and Masis integration.
+- [openGym](https://github.com/ryanandrewbaker/openGym) (`lifepilot-integration` branch) — no longer runs workouts ([MASIS-305](https://masis-app.atlassian.net/browse/MASIS-305)), but is not fully decommissioned ([MASIS-397](https://masis-app.atlassian.net/browse/MASIS-397)).
 - [lifepilot-website](https://github.com/ryanandrewbaker/lifepilot-website) — public marketing website.
 
 ## Development guardrails
@@ -19,7 +19,7 @@ Development work is tracked in the [MASIS Jira project](https://masis-app.atlass
 
 The [Definition of Ready](https://masis-app.atlassian.net/wiki/spaces/MASIS/pages/327681/Masis+Definition+of+Ready) and explicit user approval govern when implementation may start (including Jira status transition and read-back). While an issue is **In Progress**, an agent continues only when Jira history and the approved readiness baseline still apply. **Review and Test** is review-only; further edits require authorised return to **In Progress** for rework.
 
-Assess impact across all four repositories; change only what the issue requires. **Resolved** (Done on the board) requires applicable verification, independent review and evidence on the issue — **Resolved is not Released**. Production, TestFlight and public website deployment need separate authorisation.
+Assess impact across `lifepilot`, `lifepilot-apple` and `lifepilot-website`; change only what the issue requires. **Resolved** (Done on the board) requires applicable verification, independent review and evidence on the issue — **Resolved is not Released**. Production, TestFlight and public website deployment need separate authorisation.
 
 This README summarises the guardrails. Authoritative policy and workflow detail:
 

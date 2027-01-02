@@ -21,6 +21,10 @@ Apply "MASIS delivery rules" from `AGENTS.md`. If they are not in your context, 
 
 Make the smallest change that meets the acceptance criteria. Follow the repository's own rules. Update affected feature documents. Return to Ryan if the scope, architecture or risk changes.
 
+If the design changes in a way that could alter its architecture result or the reviewer's verdict, stop building. Record the change and compare it with the standards again, as `masis-refine` describes. Repeat any design review and decision it needs before you continue. If the agreed approach no longer works, the issue goes back to Refinement.
+
+If an approved decision changes a rule, a pattern or an exception, update `docs/architecture-standards.md` in the same PR. If the work is in another repository, use a linked PR in `lifepilot`.
+
 ## 3. Verify before review
 
 Review is not a way to find basic failures. Before calling the work ready for review:
@@ -47,7 +51,7 @@ The work is ready for review only when every required check that Ryan has not de
 Post Delivery Evidence on the issue:
 
 - each acceptance criterion and its evidence
-- the four-repository table
+- the repository table
 - branches, commits and PRs
 - commands and real results, including anything not run
 - release impact, documents changed and remaining risks
